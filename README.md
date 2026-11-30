@@ -111,6 +111,22 @@ left, a corner or the centre. On a Wayland desktop TimePod runs through
 XWayland, as conky does, since GNOME on Wayland will not let an app
 place its own window.
 
+## World Clock
+
+![TimePod's World Clock](assets/screenshots/timepod_linux_world_clock.png)
+
+The **World** page shows the local time and then the time in the
+cities you choose, each with its time zone, its date, and how far it is
+ahead of or behind local time. Tap + to add a city, drag a city by its
+handle to reorder them, and swipe one right to remove it. Logged in to
+a Solid Pod, your cities are kept encrypted on your Pod so every device
+shows the same ones.
+
+Tap **The Current Time** to choose a date and time, and every clock
+stops at that moment, as when finding a time for a meeting across the
+world. Tap a city's clock instead to choose the time there, such as 3pm
+in New York. Clear the time chosen to go back to the current time.
+
 ## Roadmap
 
 TimePod is built using the [SolidUI](https://solidcommunity.au)
