@@ -23,7 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 1.2 World Clock
 
-+ World clocks at a chosen date and time, local or a city's [1.2.1 20261201 gjw]
++ Support chosen date and time, local or a city's [1.2.1 20261201 gjw]
 + World clock of chosen cities, kept on the Pod [1.2.0 20261130 gjw]
 
 ## 1.1 Timers
