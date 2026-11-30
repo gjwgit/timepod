@@ -38,7 +38,8 @@ import 'package:timepod/widgets/analog_clock.dart';
 /// A small clock face for [there], the place's name and where it is, its
 /// zone and offset from UTC, then its time and date and how far it is ahead
 /// of or behind [here], with a handle to drag it to another place in the
-/// list. Swiped right it is removed. Local time has no [onRemove], so no
+/// list. Tapped, the time there is chosen for every clock. Swiped right it
+/// is removed. Local time has no [onRemove], so no
 /// swipe and no difference, and a home icon in place of the handle.
 
 class WorldClockTile extends StatelessWidget {
@@ -49,6 +50,7 @@ class WorldClockTile extends StatelessWidget {
     required this.here,
     required this.there,
     this.onRemove,
+    this.onTap,
     this.index,
   });
 
@@ -72,6 +74,10 @@ class WorldClockTile extends StatelessWidget {
 
   final VoidCallback? onRemove;
 
+  /// Chooses the date and time the clocks show, as the time at the place.
+
+  final VoidCallback? onTap;
+
   /// Where the place is in the reorderable list, for its drag handle.
 
   final int? index;
@@ -88,67 +94,74 @@ class WorldClockTile extends StatelessWidget {
       formatUtcOffset(there.timeZoneOffset),
     ].where((s) => s.isNotEmpty).join(' · ');
 
+    // 20261201 gjw No tooltip on the row: it would hold the drag handle, whose
+    // tooltip trips a layout assertion. The date and time field and the
+    // World menu tooltips say a clock can be tapped.
+
     final card = Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            SizedBox.square(
-              dimension: 56,
-              child: AnalogClock(time: there, showSeconds: seconds),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              SizedBox.square(
+                dimension: 56,
+                child: AnalogClock(time: there, showSeconds: seconds),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: text.titleLarge),
+                    Text(details, style: text.bodySmall),
+                    if (onRemove != null)
+                      Text(
+                        [
+                          if (day != 'Today') day,
+                          formatDifference(diff),
+                        ].join(' · '),
+                        style: text.bodySmall,
+                      ),
+                  ],
+                ),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(title, style: text.titleLarge),
-                  Text(details, style: text.bodySmall),
-                  if (onRemove != null)
-                    Text(
-                      [
-                        if (day != 'Today') day,
-                        formatDifference(diff),
-                      ].join(' · '),
-                      style: text.bodySmall,
+                  Text(
+                    formatTime(
+                      there,
+                      use24Hour: clockPrefs[ClockOption.hour24],
+                      showSeconds: seconds,
                     ),
+                    style: text.headlineMedium?.copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  Text(DateFormat('EEE d MMM').format(there)),
                 ],
               ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  formatTime(
-                    there,
-                    use24Hour: clockPrefs[ClockOption.hour24],
-                    showSeconds: seconds,
-                  ),
-                  style: text.headlineMedium?.copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-                Text(DateFormat('EEE d MMM').format(there)),
-              ],
-            ),
 
-            // 20261130 gjw No tooltip on the handle: a tooltip showing as its
-            // row is dragged trips a layout assertion, as found in todopod.
-            // The World menu tooltip says how to reorder instead.
-            //
-            // 20261130 gjw Local time has a home icon the size of a handle,
-            // so its digits line up with the cities' below.
-            if (index case final index?)
-              ReorderableDragStartListener(
-                index: index,
-                child: const Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Icon(Icons.drag_handle),
-                ),
-              )
-            else
-              const MarkdownTooltip(
-                message: '''
+              // 20261130 gjw No tooltip on the handle: a tooltip showing as its
+              // row is dragged trips a layout assertion, as found in todopod.
+              // The World menu tooltip says how to reorder instead.
+              //
+              // 20261130 gjw Local time has a home icon the size of a handle,
+              // so its digits line up with the cities' below.
+              if (index case final index?)
+                ReorderableDragStartListener(
+                  index: index,
+                  child: const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Icon(Icons.drag_handle),
+                  ),
+                )
+              else
+                const MarkdownTooltip(
+                  message: '''
 
 **Local Time**
 
@@ -156,12 +169,13 @@ The time on this device. Each city below says how far it is ahead of or
 behind this time.
 
 ''',
-                child: Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Icon(Icons.home_outlined),
+                  child: Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Icon(Icons.home_outlined),
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

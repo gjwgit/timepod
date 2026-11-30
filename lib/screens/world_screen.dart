@@ -32,17 +32,34 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'package:timepod/services/clock_prefs.dart';
 import 'package:timepod/services/world_clocks.dart';
+import 'package:timepod/utils/pick_moment.dart';
 import 'package:timepod/utils/zone_format.dart';
 import 'package:timepod/widgets/clock_ticker.dart';
+import 'package:timepod/widgets/moment_field.dart';
 import 'package:timepod/widgets/world_clock_tile.dart';
 import 'package:timepod/widgets/zone_picker.dart';
 
 /// Local time and then a clock for each place chosen, ticking each second,
 /// each dragged by its handle to reorder them, with a + button to add
-/// another place.
+/// another place. A date and time chosen above them, or as the time in a
+/// city by tapping its clock, stops every clock at that moment.
 
-class WorldScreen extends StatelessWidget {
+class WorldScreen extends StatefulWidget {
   const WorldScreen({super.key});
+
+  @override
+  State<WorldScreen> createState() => _WorldScreenState();
+}
+
+class _WorldScreenState extends State<WorldScreen> {
+  /// The local date and time chosen, or null to tick with now.
+
+  DateTime? _moment;
+
+  Future<void> _pickIn(BuildContext context, [String? zone]) async {
+    final picked = await pickMoment(context, _moment, zone);
+    if (picked != null) setState(() => _moment = picked);
+  }
 
   Future<void> _add(BuildContext context) async {
     final zone = await pickZone(context, worldClocks.zones);
@@ -86,43 +103,57 @@ Choose a city to show its time, searching by its name or region.
       body: ListenableBuilder(
         listenable: Listenable.merge([worldClocks, clockPrefs]),
         builder: (context, _) => ClockTicker(
-          builder: (context, now) => Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 640),
-              child: ReorderableListView(
-                buildDefaultDragHandles: false,
-                padding: const EdgeInsets.fromLTRB(8, 8, 8, 88),
-                onReorderItem: worldClocks.move,
-                header: WorldClockTile(
-                  title: 'Local time',
-                  region: '',
-                  here: now,
-                  there: now,
+          builder: (context, ticked) {
+            final now = _moment ?? ticked;
+
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: ReorderableListView(
+                  buildDefaultDragHandles: false,
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 88),
+                  onReorderItem: worldClocks.move,
+                  header: Column(
+                    children: [
+                      MomentField(
+                        moment: _moment,
+                        onChanged: (m) => setState(() => _moment = m),
+                      ),
+                      WorldClockTile(
+                        title: 'Local time',
+                        region: '',
+                        here: now,
+                        there: now,
+                        onTap: () => _pickIn(context),
+                      ),
+                    ],
+                  ),
+                  footer: worldClocks.zones.isEmpty
+                      ? const Padding(
+                          padding: EdgeInsets.all(24),
+                          child: Text(
+                            'Tap + to add the time in another place.',
+                            textAlign: TextAlign.center,
+                          ),
+                        )
+                      : null,
+                  children: [
+                    for (final (i, zone) in worldClocks.zones.indexed)
+                      WorldClockTile(
+                        key: ValueKey(zone),
+                        title: zoneCity(zone),
+                        region: zoneRegion(zone),
+                        here: now,
+                        there: tz.TZDateTime.from(now, tz.getLocation(zone)),
+                        onRemove: () => _remove(context, zone),
+                        onTap: () => _pickIn(context, zone),
+                        index: i,
+                      ),
+                  ],
                 ),
-                footer: worldClocks.zones.isEmpty
-                    ? const Padding(
-                        padding: EdgeInsets.all(24),
-                        child: Text(
-                          'Tap + to add the time in another place.',
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    : null,
-                children: [
-                  for (final (i, zone) in worldClocks.zones.indexed)
-                    WorldClockTile(
-                      key: ValueKey(zone),
-                      title: zoneCity(zone),
-                      region: zoneRegion(zone),
-                      here: now,
-                      there: tz.TZDateTime.from(now, tz.getLocation(zone)),
-                      onRemove: () => _remove(context, zone),
-                      index: i,
-                    ),
-                ],
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );

@@ -21,9 +21,13 @@ then please show some ❤️ and tap on the star at
 This app is authored by [Graham
 Williams](https://togaware.com/Graham.Williams.html).
 
+## 1.2 World Clock
+
++ World clocks at a chosen date and time, local or a city's [1.2.1 20261201 gjw]
++ World clock of chosen cities, kept on the Pod [1.2.0 20261130 gjw]
+
 ## 1.1 Timers
 
-+ World clock of chosen cities, kept on the Pod [1.1.6 20261130 gjw]
 + Double tap a timer to focus it, and Refresh from Pod [1.1.5 20261128 gjw]
 + Timers are kept on Pod with option to share countdowns [1.1.4 20261126 gjw]
 + Alarm sound in Settings: guitar, classical or beeps [1.1.3 20261124 gjw]

@@ -163,7 +163,10 @@ also free software under the GNU GPL version 3.
               '**World**\n\nThe time in cities around the world, with each '
               "one's time zone and how far it is ahead of or behind local "
               'time. Tap + to add a city, drag a city by its handle to '
-              'reorder them, and swipe one right to remove it. Logged in to your Pod, every device has the '
+              'reorder them, and swipe one right to remove it. Choose a '
+              'date and time at the top, or tap a city to choose the time '
+              'there, to see every city at that moment. '
+              'Logged in to your Pod, every device has the '
               'same cities.',
           child: WorldScreen(),
         ),

@@ -3,10 +3,24 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timezone/data/latest_10y.dart' as tzdata;
 
 import 'package:timepod/utils/zone_format.dart';
 
 void main() {
+  setUpAll(tzdata.initializeTimeZones);
+
+  test('a time in a city as local time, across daylight saving', () {
+    final winter = zoneToLocal(DateTime(2026, 1, 15, 9), 'Europe/London');
+    final summer = zoneToLocal(DateTime(2026, 7, 15, 9), 'Europe/London');
+    final tokyo = zoneToLocal(DateTime(2026, 7, 15, 9), 'Asia/Tokyo');
+
+    expect(winter.toUtc(), DateTime.utc(2026, 1, 15, 9));
+    expect(summer.toUtc(), DateTime.utc(2026, 7, 15, 8));
+    expect(tokyo.toUtc(), DateTime.utc(2026, 7, 15, 0));
+    expect(winter.isUtc, isFalse);
+  });
+
   test('the city and region of a zone', () {
     expect(zoneCity('Asia/Ho_Chi_Minh'), 'Ho Chi Minh');
     expect(zoneRegion('Australia/Sydney'), 'Australia');

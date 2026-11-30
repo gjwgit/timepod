@@ -81,6 +81,46 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
   });
 
+  testWidgets(
+    'a time chosen stops the clocks there, cleared to the current time',
+    (tester) async {
+      await pump(tester);
+      expect(find.text('The Current Time'), findsOneWidget);
+
+      await tester.tap(find.text('The Current Time'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('The Current Time'), findsNothing);
+      expect(find.byIcon(Icons.close), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      expect(find.text('The Current Time'), findsOneWidget);
+    },
+  );
+
+  testWidgets('a time chosen in a city is asked for in its time', (
+    tester,
+  ) async {
+    await worldClocks.add('Asia/Tokyo');
+    await pump(tester);
+
+    await tester.tap(find.text('Tokyo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Date in Tokyo time'), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.text('Time in Tokyo time'), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('The Current Time'), findsNothing);
+  });
+
   testWidgets('a place dragged by its handle moves', (tester) async {
     await worldClocks.add('Europe/London');
     await worldClocks.add('Asia/Tokyo');

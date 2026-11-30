@@ -25,6 +25,8 @@
 
 library;
 
+import 'package:timezone/timezone.dart' as tz;
+
 /// The place a zone is named for, Sydney for Australia/Sydney and Ho Chi
 /// Minh for Asia/Ho_Chi_Minh.
 
@@ -68,6 +70,25 @@ String relativeDay(DateTime here, DateTime there) {
     > 0 => 'Tomorrow',
     _ => 'Yesterday',
   };
+}
+
+/// The local time at the moment the clocks in [zone] show [wall], whose
+/// date and time are read as the time there.
+
+// 20261201 gjw Converted through milliseconds since the epoch rather than
+// TZDateTime.toLocal, as tz.local is never set and so is UTC.
+
+DateTime zoneToLocal(DateTime wall, String zone) {
+  final there = tz.TZDateTime(
+    tz.getLocation(zone),
+    wall.year,
+    wall.month,
+    wall.day,
+    wall.hour,
+    wall.minute,
+  );
+
+  return DateTime.fromMillisecondsSinceEpoch(there.millisecondsSinceEpoch);
 }
 
 String _signedHours(Duration d) =>
