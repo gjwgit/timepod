@@ -23,20 +23,21 @@ it runs out with a gentle fingerpicked guitar or a classical guitar
 piece, each swelling over 15 seconds, or with beeps, as chosen under
 **Settings**. The screen stays awake while a timer runs. Double tap a
 timer's time to start it and have it fill the page, back to the grid
-once it stops.
+once it stops. Under **World** add cities from a searchable list of
+time zones to see the time and date in each, its zone and offset from
+UTC, and how far it is ahead of or behind local time.
 
 The app needs no login and collects nothing about you. It fetches only
 its public change log, to show whether a newer version is out. Logging
-in to your own personal online data store (Pod) is optional. Once
-logged in, your timers are kept private and encrypted on your own Pod,
-so every device you log in from has the same timers. A timer counts
-down only on the device where it is started, unless you tap the cloud on
-the Timers page to share countdowns, when a timer started on one device
-runs on them all. Pods are
-an innovation from the inventor of the World Wide Web, Sir Tim
-Berners-Lee. For more information visit the [Solid
-Project](https://solidproject.org). **You do not need a Solid Pod to use
-this app.**
+in to your own personal online data store (Pod) is optional. Once logged
+in, your timers and World cities are kept private and encrypted on your
+own Pod, so every device you log in from has the same ones. A timer
+counts down only on the device where it is started, unless you tap the
+cloud on the Timers page to share countdowns, when a timer started on
+one device runs on them all. Pods are an innovation from the inventor of
+the World Wide Web, Sir Tim Berners-Lee. For more information visit the
+[Solid Project](https://solidproject.org). **You do not need a Solid Pod
+to use this app.**
 
 TimePod is based on [Fullscreen
 Clock](https://github.com/schorschii/FsClock-Android) 2.2 by Georg
@@ -123,7 +124,7 @@ functionality below will depend on supporting Solid Pods.
 
 + Configurable font and colour.
 
-+ Add support for alarms, world clock, timers, and a stopwatch.
++ Add support for alarms and a stopwatch.
 
 + Add a calendar function to record event dates and times. A popup
   will appear at that date/time with the correspending event

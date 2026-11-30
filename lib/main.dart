@@ -27,12 +27,14 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:solidui/solidui.dart';
+import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:window_manager/window_manager.dart';
 
 import 'package:timepod/app.dart';
 import 'package:timepod/constants/app.dart';
 import 'package:timepod/services/clock_prefs.dart';
 import 'package:timepod/services/timer_store.dart';
+import 'package:timepod/services/world_clocks.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,6 +49,12 @@ void main() async {
   // ring, whichever page the app opens on.
 
   await timerStore.load();
+
+  // 20261130 gjw Load the time zone database, built into the app, and the
+  // places chosen for the World page.
+
+  tzdata.initializeTimeZones();
+  await worldClocks.load();
 
   // 20260913 gjw Open at the size the window was last left at, and keep that
   // size up to date as it is resized. The user sets the size, and turns off

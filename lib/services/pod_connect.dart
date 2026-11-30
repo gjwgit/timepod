@@ -30,6 +30,7 @@ import 'package:solidpod/solidpod.dart' show KeyManager, isUserLoggedIn;
 import 'package:solidui/solidui.dart' show getKeyFromUserIfRequired;
 
 import 'package:timepod/services/pod_timers.dart';
+import 'package:timepod/services/pod_world_clocks.dart';
 import 'package:timepod/widgets/local_only_dialog.dart';
 
 // 20261125 gjw Session-wide, since solidui rebuilds the home page on login,
@@ -41,7 +42,7 @@ import 'package:timepod/widgets/local_only_dialog.dart';
 bool _startup = true;
 bool _keyAsked = false;
 
-/// Sync the timers with the Pod if [webId] has a live session and the
+/// Sync the timers and world clocks with the Pod if [webId] has a live session and the
 /// security key is to hand. Otherwise keep them on this device, saying so
 /// at startup if this device has used a Pod before.
 /// [child] is the page the security key prompt returns to.
@@ -61,6 +62,7 @@ Future<void> connectPod(
 
   if (!loggedIn) {
     podTimers.stop();
+    podWorldClocks.stop();
     _keyAsked = false;
     if (startup && await PodTimers.wasConnected() && context.mounted) {
       await showLocalOnlyDialog(context);
@@ -73,5 +75,17 @@ Future<void> connectPod(
     await getKeyFromUserIfRequired(context, child);
   }
 
-  if (await KeyManager.hasSecurityKey()) await podTimers.start();
+  if (await KeyManager.hasSecurityKey()) {
+    await Future.wait([podTimers.start(), podWorldClocks.start()]);
+  }
+}
+
+/// Refresh the timers and the world clocks from the Pod, for the profile
+/// menu, returning whether either changed. Throws if either failed.
+
+Future<bool> refreshFromPod() async {
+  final timers = await podTimers.refresh();
+  final cities = await podWorldClocks.refresh();
+
+  return timers || cities;
 }

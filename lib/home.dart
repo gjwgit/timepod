@@ -35,13 +35,13 @@ import 'package:timepod/screens/desktop_clock.dart';
 import 'package:timepod/screens/fullscreen_clock.dart';
 import 'package:timepod/screens/settings_screen.dart';
 import 'package:timepod/screens/timers_screen.dart';
+import 'package:timepod/screens/world_screen.dart';
 import 'package:timepod/services/desktop_window.dart';
 import 'package:timepod/services/pod_connect.dart';
-import 'package:timepod/services/pod_timers.dart';
 
-/// The scaffold: the Clock, Timers and Settings pages, Fullscreen and, on a desktop,
-/// Desktop Clock buttons in the app bar, and the login status for the
-/// optional Pod.
+/// The scaffold: the Clock, World, Timers and Settings pages, Fullscreen
+/// and, on a desktop, Desktop Clock buttons in the app bar, and the login
+/// status for the optional Pod.
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -107,7 +107,7 @@ class _HomeState extends State<Home> {
 
         // 20261126 gjw Refresh from Pod in the profile menu, offered by
         // solidui only while logged in, as in the other Pod apps.
-        onRefreshFromPod: podTimers.refresh,
+        onRefreshFromPod: refreshFromPod,
 
         // 20261002 gjw Always supply the versionConfig. SolidScaffold loads the
         // version only if it is present when the scaffold is first built.
@@ -130,14 +130,15 @@ class _HomeState extends State<Home> {
 TimePod shows a large clock, analog, digital or both, with the weekday and
 date. Tap Fullscreen to fill the screen with it and keep the screen awake, as
 a bedside or desk clock on a spare phone, tablet or monitor. On a desktop,
-Desktop Clock shows just the clock in a small window on the desktop.
+Desktop Clock shows just the clock in a small window on the desktop. World
+shows the time in the cities you choose around the world.
 
 The app needs no login and collects nothing about you. It fetches only its
 public change log, to show whether a newer version is out. Logging in to a
-Solid Pod is optional. Once logged in, your timers are kept encrypted on your
-own Pod, so every device you log in from has the same ones. The cloud on the
-Timers page also shares their countdowns, so a timer started on one device
-runs on them all.
+Solid Pod is optional. Once logged in, your timers and World cities are kept
+encrypted on your own Pod, so every device you log in from has the same ones.
+The cloud on the Timers page also shares their countdowns, so a timer started
+on one device runs on them all.
 
 TimePod is based on [Fullscreen
 Clock](https://github.com/schorschii/FsClock-Android) 2.2 by Georg Sieber,
@@ -154,6 +155,17 @@ also free software under the GNU GPL version 3.
           icon: Icons.access_time,
           tooltip: '**Clock**\n\nThe time and date, updated every second.',
           child: ClockScreen(),
+        ),
+        SolidMenuItem(
+          title: 'World',
+          icon: Icons.public,
+          tooltip:
+              '**World**\n\nThe time in cities around the world, with each '
+              "one's time zone and how far it is ahead of or behind local "
+              'time. Tap + to add a city, drag a city by its handle to '
+              'reorder them, and swipe one right to remove it. Logged in to your Pod, every device has the '
+              'same cities.',
+          child: WorldScreen(),
         ),
         SolidMenuItem(
           title: 'Timers',
