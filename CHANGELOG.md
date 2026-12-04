@@ -21,6 +21,10 @@ then please show some ❤️ and tap on the star at
 This app is authored by [Graham
 Williams](https://togaware.com/Graham.Williams.html).
 
+## 1.3 Rave
+
++ Rave break reminders, after Workrave, with a chime [1.3.0 20261204 gjw]
+
 ## 1.2 World Clock
 
 + Support chosen date and time, local or a city's [1.2.1 20261201 gjw]

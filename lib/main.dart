@@ -32,7 +32,9 @@ import 'package:window_manager/window_manager.dart';
 
 import 'package:timepod/app.dart';
 import 'package:timepod/constants/app.dart';
+import 'package:timepod/services/break_chime.dart';
 import 'package:timepod/services/clock_prefs.dart';
+import 'package:timepod/services/rave_store.dart';
 import 'package:timepod/services/timer_store.dart';
 import 'package:timepod/services/world_clocks.dart';
 
@@ -55,6 +57,13 @@ void main() async {
 
   tzdata.initializeTimeZones();
   await worldClocks.load();
+
+  // 20261204 gjw Count the time at the computer from the start, whichever
+  // page the app opens on, carrying on today's count.
+
+  await raveStore.load();
+  raveStore.onDue = breakChime.play;
+  raveStore.start();
 
   // 20260913 gjw Open at the size the window was last left at, and keep that
   // size up to date as it is resized. The user sets the size, and turns off

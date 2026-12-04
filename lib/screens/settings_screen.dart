@@ -29,14 +29,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:solidui/solidui.dart' show isDesktop;
 
 import 'package:timepod/models/clock_option.dart';
+import 'package:timepod/models/rave_break.dart';
 import 'package:timepod/services/clock_prefs.dart';
 import 'package:timepod/widgets/alarm_tile.dart';
 import 'package:timepod/widgets/option_switch.dart';
 import 'package:timepod/widgets/place_tile.dart';
+import 'package:timepod/widgets/rave_tile.dart';
 
 /// Under Display a switch for each display choice and, on a desktop, where
-/// the desktop clock opens. Under Timer the sound a timer rings with. All
-/// are saved on this device as they change.
+/// the desktop clock opens. Under Timer the sound a timer rings with. Under
+/// Rave how often each break comes and how long it lasts. All are saved on
+/// this device as they change.
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -63,6 +66,8 @@ class SettingsScreen extends StatelessWidget {
           if (isDesktop) const PlaceTile(),
           heading('Timer'),
           const AlarmTile(),
+          heading('Rave'),
+          for (final rave in RaveBreak.values) RaveTile(rave: rave),
         ],
       ),
     );

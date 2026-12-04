@@ -28,18 +28,22 @@ library;
 import 'package:material_ui/material_ui.dart';
 import 'package:solidpod/solidpod.dart' show getWebId;
 import 'package:solidui/solidui.dart';
+import 'package:window_manager/window_manager.dart';
 
 import 'package:timepod/constants/app.dart';
 import 'package:timepod/screens/clock_screen.dart';
 import 'package:timepod/screens/desktop_clock.dart';
 import 'package:timepod/screens/fullscreen_clock.dart';
+import 'package:timepod/screens/rave_screen.dart';
 import 'package:timepod/screens/settings_screen.dart';
 import 'package:timepod/screens/timers_screen.dart';
 import 'package:timepod/screens/world_screen.dart';
 import 'package:timepod/services/desktop_window.dart';
 import 'package:timepod/services/pod_connect.dart';
+import 'package:timepod/services/rave_store.dart';
+import 'package:timepod/widgets/break_dialog.dart';
 
-/// The scaffold: the Clock, World, Timers and Settings pages, Fullscreen
+/// The scaffold: the Clock, World, Timers, Rave and Settings pages, Fullscreen
 /// and, on a desktop, Desktop Clock buttons in the app bar, and the login
 /// status for the optional Pod.
 
@@ -52,12 +56,44 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   String? _webId;
+  var _onBreak = false;
 
   @override
   void initState() {
     super.initState();
     _loadWebId();
     _reopenDesktopClock();
+    raveStore.addListener(_callBreak);
+  }
+
+  @override
+  void dispose() {
+    raveStore.removeListener(_callBreak);
+    super.dispose();
+  }
+
+  // 20261204 gjw Call a break, from whichever page, over the fullscreen
+  // clock too, bringing the window forward on a desktop so the break is
+  // seen. The dialog closes itself once the break is over.
+
+  Future<void> _callBreak() async {
+    final rave = raveStore.current;
+    if (rave == null || _onBreak || !mounted) return;
+    _onBreak = true;
+
+    if (isDesktop) {
+      await windowManager.show();
+      await windowManager.focus();
+    }
+    if (mounted) {
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => BreakDialog(rave: rave),
+      );
+    }
+
+    _onBreak = false;
   }
 
   // 20261102 gjw An app closed as the desktop clock opens as it again, as a
@@ -182,11 +218,23 @@ also free software under the GNU GPL version 3.
           child: TimersScreen(),
         ),
         SolidMenuItem(
+          title: 'Rave',
+          icon: Icons.self_improvement,
+          tooltip:
+              '**Rave**\n\nReminders to rest, in the manner of Workrave: a '
+              'micro-break every few minutes, a rest break every 45 minutes '
+              'and a daily limit, counted by the time spent at the keyboard '
+              'and mouse. A break called shows over any page, and counts '
+              'down while the keyboard and mouse are left alone.',
+          child: RaveScreen(),
+        ),
+        SolidMenuItem(
           title: 'Settings',
           icon: Icons.settings_outlined,
           tooltip:
-              '**Settings**\n\nChoose what the clock shows and the sound a '
-              'timer rings with. The choices are kept on this device.',
+              '**Settings**\n\nChoose what the clock shows, the sound a '
+              'timer rings with, and how often Rave calls each break and '
+              'for how long. The choices are kept on this device.',
           child: SettingsScreen(),
         ),
       ],
