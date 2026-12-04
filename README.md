@@ -27,7 +27,10 @@ piece, each swelling over 15 seconds, or with beeps, as chosen under
 timer's time to start it and have it fill the page, back to the grid
 once it stops. Under **World** add cities from a searchable list of
 time zones to see the time and date in each, its zone and offset from
-UTC, and how far it is ahead of or behind local time.
+UTC, and how far it is ahead of or behind local time. Under **Rave**
+TimePod reminds you to take breaks from the computer, in the manner of
+[Workrave](https://workrave.org): a short micro-break every few
+minutes, a longer rest break, and a daily limit.
 
 The app needs no login and collects nothing about you. It fetches only
 its public change log, to show whether a newer version is out. Logging
@@ -128,6 +131,39 @@ Tap **The Current Time** to choose a date and time, and every clock
 stops at that moment, as when finding a time for a meeting across the
 world. Tap a city's clock instead to choose the time there, such as 3pm
 in New York. Clear the time chosen to go back to the current time.
+
+## Rave
+
+The **Rave** page helps prevent repetitive strain injury and eye strain
+by reminding you to rest, in the manner of
+[Workrave](https://workrave.org). It counts your time at the computer
+and calls three kinds of break:
+
++ A **micro-break** of 30 seconds every 3 minutes, to look away from
+  the screen and rest your hands.
++ A **rest break** of 10 minutes every 45 minutes, to stand up,
+  stretch and walk around.
++ A **daily limit** after 4 hours at the computer, time to stop until
+  tomorrow.
+
+As a break comes due a soft chime sounds and a dialog shows over
+whichever page is open, counting the break down while the keyboard and
+mouse are left alone. Touch them and the count starts again. Postpone a
+break for a little more time at the computer, or skip it. A break taken
+of your own accord, by stepping away for its length, counts as taken
+without being called. Each break on the page shows the time left until
+it is due, and a micro-break or rest break can be taken early with
+**Take now**.
+
+Under **Settings** choose how often each break comes and how long it
+lasts. A switch on the Rave page turns the reminders off. The times
+are kept on this device only, since your time at one computer is not
+your time at another.
+
+On a Linux GNOME desktop, on Wayland or X11, TimePod counts the time
+the keyboard or mouse is in use anywhere on the desktop, as Workrave
+does. Elsewhere, including the web, it counts all the time the app is
+open.
 
 ## Roadmap
 
