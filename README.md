@@ -1,6 +1,6 @@
 # TimePod
 
-> Privacy-First Fullscreen Clock
+> Privacy-First Time Manager from Togaware
 
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
@@ -9,6 +9,8 @@
 [![GitHub License](https://img.shields.io/github/license/gjwgit/timepod)](https://raw.githubusercontent.com/gjwgit/timepod/dev/LICENSE)
 [![Last Updated](https://img.shields.io/github/last-commit/gjwgit/timepod?label=last%20updated)](https://github.com/gjwgit/timepod/commits/dev/)
 [![GitHub Issues](https://img.shields.io/github/issues/gjwgit/timepod)](https://github.com/gjwgit/timepod/issues)
+
+Your data. Your privacy. Your choice to share.
 
 [TimePod](https://gjwgit.github.io/timepod/) shows a large clock,
 analog, digital or both, with the weekday and date. Tap
