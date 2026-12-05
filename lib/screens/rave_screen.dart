@@ -25,14 +25,17 @@
 
 library;
 
+import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:timepod/models/rave_break.dart';
+import 'package:timepod/screens/exercises_screen.dart';
 import 'package:timepod/services/rave_store.dart';
 import 'package:timepod/widgets/rave_card.dart';
 
 /// A switch to turn the reminders on and off, then each break with the time
-/// at the computer left until it is called.
+/// at the computer left until it is called, and a button for the page of
+/// exercises.
 
 class RaveScreen extends StatelessWidget {
   const RaveScreen({super.key});
@@ -57,6 +60,28 @@ class RaveScreen extends StatelessWidget {
             onChanged: raveStore.setEnabled,
           ),
           for (final rave in RaveBreak.values) RaveCard(rave: rave),
+          const SizedBox(height: 16),
+          Center(
+            child: MarkdownTooltip(
+              message: '''
+
+**Exercises**
+
+See an exercise for a break, chosen at random, browse them all, and add
+exercises of your own to come up in the breaks.
+
+''',
+              child: FilledButton.tonalIcon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ExercisesScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.self_improvement),
+                label: const Text('Exercises'),
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -30,7 +30,12 @@ time zones to see the time and date in each, its zone and offset from
 UTC, and how far it is ahead of or behind local time. Under **Rave**
 TimePod reminds you to take breaks from the computer, in the manner of
 [Workrave](https://workrave.org): a short micro-break every few
-minutes, a longer rest break, and a daily limit.
+minutes, a longer rest break, and a daily limit. Each break suggests an
+exercise, with a picture, chosen at random to suit it: easy eye, hand
+and neck exercises at the desk for a micro-break, and stretches or a
+walk for a rest break. Tap **Exercises** on the Rave page to see one at
+any time, browse them all, and add exercises of your own, which come up
+in the breaks you choose and, logged in, are kept on your Pod.
 
 The app needs no login and collects nothing about you. It fetches only
 its public change log, to show whether a newer version is out. Logging

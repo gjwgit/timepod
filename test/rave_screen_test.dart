@@ -10,6 +10,7 @@ import 'package:timepod/models/rave_break.dart';
 import 'package:timepod/screens/rave_screen.dart';
 import 'package:timepod/services/rave_store.dart';
 import 'package:timepod/widgets/break_dialog.dart';
+import 'package:timepod/widgets/exercise_view.dart';
 
 void main() {
   setUp(() {
@@ -71,6 +72,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(RaveBreak.rest.advice), findsOneWidget);
     expect(find.text('10:00'), findsOneWidget);
+    expect(find.byType(ExerciseView), findsOneWidget);
 
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();

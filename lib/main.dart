@@ -34,6 +34,7 @@ import 'package:timepod/app.dart';
 import 'package:timepod/constants/app.dart';
 import 'package:timepod/services/break_chime.dart';
 import 'package:timepod/services/clock_prefs.dart';
+import 'package:timepod/services/exercise_store.dart';
 import 'package:timepod/services/rave_store.dart';
 import 'package:timepod/services/timer_store.dart';
 import 'package:timepod/services/world_clocks.dart';
@@ -57,6 +58,10 @@ void main() async {
 
   tzdata.initializeTimeZones();
   await worldClocks.load();
+
+  // 20261206 gjw And the exercises the user added, for the breaks.
+
+  await exerciseStore.load();
 
   // 20261204 gjw Count the time at the computer from the start, whichever
   // page the app opens on, carrying on today's count.

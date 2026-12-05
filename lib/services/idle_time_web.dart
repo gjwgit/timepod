@@ -25,6 +25,9 @@
 
 library;
 
+// 20261206 gjw Reached through idle_time.dart's conditional export, which
+// the unused-code check does not follow (it only sees the native branch).
+// ignore: unused-code
 /// Always null: a web page cannot see the keyboard and mouse outside itself.
 
 Future<Duration?> idleTime() async => null;

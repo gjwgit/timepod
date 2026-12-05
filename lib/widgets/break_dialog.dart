@@ -25,12 +25,18 @@
 
 library;
 
+import 'dart:math';
+
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:timepod/models/exercise.dart';
 import 'package:timepod/models/rave_break.dart';
+import 'package:timepod/services/exercise_store.dart';
 import 'package:timepod/services/rave_store.dart';
+import 'package:timepod/utils/pick_exercise.dart';
 import 'package:timepod/utils/timer_format.dart';
+import 'package:timepod/widgets/exercise_view.dart';
 
 /// What to do with [rave] and the time left of it, with buttons to postpone
 /// or skip it. It closes itself once the break is taken, postponed or
@@ -48,11 +54,26 @@ class BreakDialog extends StatefulWidget {
 }
 
 class _BreakDialogState extends State<BreakDialog> {
+  // 20261206 gjw The exercise of the last break, kept across dialogs so the
+  // next break suggests a different one.
+
+  static Exercise? _last;
+
+  static final _random = Random();
+
   var _closed = false;
+  Exercise? _exercise;
 
   @override
   void initState() {
     super.initState();
+    _exercise = pickExercise(
+      exerciseStore.all,
+      _random,
+      rave: widget.rave,
+      not: _last,
+    );
+    _last = _exercise ?? _last;
     raveStore.addListener(_onChange);
   }
 
@@ -79,12 +100,22 @@ class _BreakDialogState extends State<BreakDialog> {
     final length = raveStore.length(rave);
     final timed = length > Duration.zero;
 
+    final exercise = _exercise;
+
+    // 20261206 gjw Scrollable, as the exercise's picture and steps can make
+    // the dialog taller than a small window.
+
     return AlertDialog(
+      scrollable: true,
       title: Text(rave.title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(rave.advice),
+          if (exercise != null) ...[
+            const SizedBox(height: 16),
+            ExerciseView(exercise: exercise),
+          ],
           if (timed) ...[
             const SizedBox(height: 24),
             Text(
