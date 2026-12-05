@@ -1,6 +1,6 @@
 /// Constants used throughout the app.
 //
-// Time-stamp: <>
+// Time-stamp: <Saturday 2026-12-05 05:19:54 +1100 Graham Williams>
 //
 /// Copyright (C) 2026, Togaware Pty Ltd
 ///
@@ -33,7 +33,7 @@ const appName = 'TimePod';
 
 /// Application title displayed as the window title.
 
-const String appTitle = 'TimePod - Privacy-First Fullscreen Clock';
+const String appTitle = 'TimePod - Privacy-First Time Manager';
 
 /// App directory name used by solidpod for storage paths.
 
