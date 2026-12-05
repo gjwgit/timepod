@@ -1,4 +1,4 @@
-/// A privacy-first fullscreen clock
+/// A privacy-first time manager
 ///
 // Time-stamp: <>
 ///

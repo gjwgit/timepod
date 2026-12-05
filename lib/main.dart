@@ -1,4 +1,4 @@
-/// Main program for TimePod, a privacy-first fullscreen clock.
+/// Main program for TimePod, a privacy-first time manager.
 //
 // Time-stamp: <>
 //

@@ -23,6 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 1.3 Rave
 
++ Retitle as a privacy-first time manager, store banners too [1.3.1 20261205 gjw]
 + Rave break reminders, after Workrave, with a chime [1.3.0 20261204 gjw]
 
 ## 1.2 World Clock

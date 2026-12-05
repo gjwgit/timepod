@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A privacy-first fullscreen clock",
+    "description": "A privacy-first time manager",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

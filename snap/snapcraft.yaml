@@ -3,16 +3,26 @@
 # merges template changes in.
 
 name: timepod
-summary: A privacy-first fullscreen clock.
+summary: A privacy-first time manager.
 description: |
-  TimePod shows a large clock that fills the screen, analog, digital or
-  both, with the weekday and date beneath. Leave it running on a spare
-  phone, tablet or monitor as a bedside or desk clock. The clock face
-  drifts a little every minute so an OLED screen does not burn in.
+  TimePod brings together the time tools you use every day.
 
-  The app needs no login and sends nothing anywhere. A login to your
-  Solid Pod is optional, ready for features that store your settings
-  privately and encrypted on your own Pod.
+  - Clock: a large analog or digital clock, or both, with the weekday
+    and date. Go fullscreen to use a spare phone, tablet or monitor
+    as a bedside or desk clock. The face drifts a little every minute
+    so an OLED screen does not burn in.
+  - Timers: run as many countdown timers as you like, side by side in
+    a grid, each ringing with a gentle guitar piece or beeps.
+  - World: see the time and date in cities you choose, with each
+    one's offset from UTC and from local time.
+  - Rave: reminders to take breaks from the computer, after Workrave,
+    with micro-breaks, rest breaks and a daily limit.
+
+  The app needs no login and collects nothing about you. Logging in to
+  your own Solid Pod is optional. Once logged in, your timers and World
+  cities are kept private and encrypted on your Pod, so every device
+  you log in from has the same ones, and a timer started on one device
+  can count down on them all.
 
 # 20260924 gjw Named explicitly rather than relying on snapcraft finding
 # snap/gui/icon.png by convention. This is the icon the Snap Store shows

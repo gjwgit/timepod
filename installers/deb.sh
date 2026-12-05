@@ -44,7 +44,7 @@ Priority: optional
 Architecture: amd64
 Depends: libgtk-3-0, libblkid1, liblzma5
 Maintainer: Graham Williams <graham.williams@togaware.com>
-Description: A privacy-first fullscreen clock
+Description: A privacy-first time manager
  TimePod shows a large clock that fills the screen, analog, digital or
  both, with the weekday and date beneath. Leave it running on a spare
  phone, tablet or monitor as a bedside or desk clock. The clock face
@@ -61,7 +61,7 @@ echo "Version: ${VER}" >> ${ROOT}/DEBIAN/control
 cat > ${ROOT}/usr/share/applications/com.togaware.${APP}.desktop << 'EOL'
 [Desktop Entry]
 Name=TimePod
-Comment=Simple, Private, Secure Fullscreen Clock
+Comment=Simple, Private, Secure Time Manager
 Exec=/usr/bin/timepod
 Icon=timepod
 Terminal=false
