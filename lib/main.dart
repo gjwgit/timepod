@@ -25,6 +25,8 @@
 
 library;
 
+import 'package:flutter/foundation.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:solidui/solidui.dart';
 import 'package:timezone/data/latest_10y.dart' as tzdata;
@@ -36,6 +38,7 @@ import 'package:timepod/services/break_chime.dart';
 import 'package:timepod/services/clock_prefs.dart';
 import 'package:timepod/services/exercise_store.dart';
 import 'package:timepod/services/rave_store.dart';
+import 'package:timepod/services/rave_tray.dart';
 import 'package:timepod/services/timer_store.dart';
 import 'package:timepod/services/world_clocks.dart';
 
@@ -78,6 +81,13 @@ void main() async {
   if (isDesktop) {
     await windowManager.ensureInitialized();
     await SolidWindowSize.show(const WindowOptions(title: appTitle));
+  }
+
+  // 20261206 gjw The Rave rings in the GNOME top bar, filling towards each
+  // break, as Workrave's applet did. Linux only, where it was tried.
+
+  if (isDesktop && defaultTargetPlatform == TargetPlatform.linux) {
+    await raveTray.start();
   }
 
   runApp(const App());

@@ -47,6 +47,19 @@ void main() {
     expect(chimes, 1);
   });
 
+  test('progress fills towards each break, the daily limit slowest', () {
+    final store = RaveStore()..step(Duration.zero, start);
+    expect(store.progress(RaveBreak.micro), 0);
+
+    work(store, start, 90, idle: Duration.zero);
+    expect(store.progress(RaveBreak.micro), closeTo(0.5, 0.01));
+    expect(store.progress(RaveBreak.rest), closeTo(90 / 2700, 0.01));
+    expect(
+      store.progress(RaveBreak.daily),
+      lessThan(store.progress(RaveBreak.rest)),
+    );
+  });
+
   test('leaving the keyboard alone takes the break', () {
     final store = RaveStore()..step(Duration.zero, start);
     var now = work(store, start, 180, idle: Duration.zero);

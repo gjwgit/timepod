@@ -74,6 +74,12 @@ apps:
       # so declaring it is necessary but on its own not sufficient.
 
       - password-manager-service
+
+      # 20261206 gjw The Rave rings in the top bar are a StatusNotifierItem
+      # on D-Bus, which the unity7 interface lets a strict snap register.
+      # It is auto-connected.
+
+      - unity7
       - wayland
       - x11
 

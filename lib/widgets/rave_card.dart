@@ -45,7 +45,6 @@ class RaveCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final due = raveStore.due(rave).inSeconds;
     final length = raveStore.length(rave);
 
     return Card(
@@ -53,7 +52,7 @@ class RaveCard extends StatelessWidget {
         leading: SizedBox.square(
           dimension: 40,
           child: CircularProgressIndicator(
-            value: due == 0 ? 1 : raveStore.used(rave).inSeconds / due,
+            value: raveStore.progress(rave),
             backgroundColor: Theme.of(
               context,
             ).colorScheme.surfaceContainerHighest,

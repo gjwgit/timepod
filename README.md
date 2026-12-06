@@ -35,7 +35,10 @@ exercise, with a picture, chosen at random to suit it: easy eye, hand
 and neck exercises at the desk for a micro-break, and stretches or a
 walk for a rest break. Tap **Exercises** on the Rave page to see one at
 any time, browse them all, and add exercises of your own, which come up
-in the breaks you choose and, logged in, are kept on your Pod.
+in the breaks you choose and, logged in, are kept on your Pod. On a
+GNU/Linux desktop an icon of three rings in the top bar fills towards
+the micro-break (outermost), the rest break and the daily limit
+(innermost), with the time left until each in its menu.
 
 The app needs no login and collects nothing about you. It fetches only
 its public change log, to show whether a newer version is out. Logging

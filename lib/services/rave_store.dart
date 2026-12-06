@@ -119,6 +119,14 @@ class RaveStore extends ChangeNotifier {
     return left.isNegative ? Duration.zero : left;
   }
 
+  /// How far the time at the computer has come towards [b], from 0 just
+  /// taken to 1 once it is called.
+
+  double progress(RaveBreak b) {
+    final due = _due[b]!.inSeconds;
+    return due == 0 ? 1 : (_used[b]!.inSeconds / due).clamp(0, 1);
+  }
+
   /// The time left of the break called, as of [now].
 
   Duration remaining(DateTime now) {

@@ -23,6 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 1.3 Rave
 
++ Rave rings in the GNOME top bar, filling towards each break [1.3.3 20261206 gjw]
 + Break exercises with pictures, and add your own [1.3.2 20261206 gjw]
 + Retitle as a privacy-first time manager, store banners too [1.3.1 20261205 gjw]
 + Rave break reminders, after Workrave, with a chime [1.3.0 20261204 gjw]
