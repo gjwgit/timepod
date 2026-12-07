@@ -64,6 +64,11 @@ class TimerStore extends ChangeNotifier {
 
   List<TimerEntry> get timers => List.unmodifiable(_timers);
 
+  /// Whether any timer is counting down or ringing. A paused or stopped
+  /// timer is not.
+
+  bool get isCounting => _timers.any((timer) => timer.isRunning);
+
   /// The timer filling the Timers page, if one is in focus. It stays in
   /// focus only while it runs, the page going back to the grid once it is
   /// paused, stopped, reset or deleted.
@@ -216,7 +221,7 @@ class TimerStore extends ChangeNotifier {
   void _changed({bool save = true}) {
     if (save) unawaited(_save());
 
-    final running = _timers.any((timer) => timer.isRunning);
+    final running = isCounting;
     screenAwake.keep('timers', running);
     _ring(DateTime.now());
     if (running && _ticker == null) {

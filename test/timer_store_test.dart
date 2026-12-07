@@ -43,13 +43,16 @@ void main() {
     store.add(const Duration(minutes: 1));
     final timer = store.timers.single;
 
+    expect(store.isCounting, isTrue);
     store.toggle(timer);
     expect(timer.isRunning, isFalse);
+    expect(store.isCounting, isFalse);
     store.toggle(timer);
     expect(timer.isRunning, isTrue);
 
     store.remove(timer);
     expect(store.timers, isEmpty);
+    expect(store.isCounting, isFalse);
   });
 
   test('edits are stamped, passed on, and deletions kept', () async {

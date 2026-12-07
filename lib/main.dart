@@ -70,7 +70,13 @@ void main() async {
   // page the app opens on, carrying on today's count.
 
   await raveStore.load();
-  raveStore.onDue = breakChime.play;
+  // 20261207 gjw A countdown is the sound that matters while it runs, so a
+  // break called meanwhile comes in silence, its dialog alone calling it,
+  // and never confuses or drowns a timer ringing.
+
+  raveStore.onDue = () {
+    if (!timerStore.isCounting) breakChime.play();
+  };
   raveStore.start();
 
   // 20260913 gjw Open at the size the window was last left at, and keep that
