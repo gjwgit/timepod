@@ -23,6 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 1.3 Rave
 
++ Web Rave rests while its tab is hidden [1.3.5 20261210 gjw]
 + Hush the break chime while a timer counts down [1.3.4 20261207 gjw]
 + Rave icon in the GNOME top bar [1.3.3 20261206 gjw]
 + Break exercises with pictures, and add your own [1.3.2 20261206 gjw]

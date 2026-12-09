@@ -25,8 +25,8 @@
 
 library;
 
-// 20261204 gjw The web has no processes to run, so it gets a stub that
-// never knows.
+// 20261204 gjw The web has no processes to run, so it gets its own, which
+// can tell only whether its tab is hidden.
 
 export 'package:timepod/services/idle_time_io.dart'
     if (dart.library.js_interop) 'package:timepod/services/idle_time_web.dart';
