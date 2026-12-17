@@ -72,7 +72,8 @@ class RaveCard extends StatelessWidget {
 **Take Now**
 
 Take the ${rave.title.toLowerCase()} now, before it is due. It counts down
-${formatLength(length)} while the keyboard and mouse are left alone.
+${formatLength(length)} while the keyboard and mouse are left alone,
+pausing while they are in use.
 
 ''',
                 child: TextButton(

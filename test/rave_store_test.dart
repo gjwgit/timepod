@@ -75,6 +75,34 @@ void main() {
     expect(store.used(RaveBreak.rest), const Duration(seconds: 180));
   });
 
+  test('touching the keyboard pauses a called break', () {
+    final store = RaveStore()..step(Duration.zero, start);
+    var now = work(store, start, 180, idle: Duration.zero);
+    expect(store.current, RaveBreak.micro);
+
+    now = now.add(const Duration(seconds: 10));
+    store.step(const Duration(seconds: 10), now);
+    expect(store.remaining(now), const Duration(seconds: 20));
+
+    // Busy for a while: the count down holds at 20 seconds.
+
+    now = work(store, now, 15, idle: Duration.zero);
+    expect(store.remaining(now), const Duration(seconds: 20));
+
+    // Left alone again, it resumes and finishes.
+
+    now = now.add(const Duration(seconds: 15));
+    store.step(const Duration(seconds: 15), now);
+    expect(store.remaining(now), const Duration(seconds: 5));
+
+    store.step(
+      const Duration(seconds: 20),
+      now.add(const Duration(seconds: 5)),
+    );
+    expect(store.current, isNull);
+    expect(store.used(RaveBreak.micro), Duration.zero);
+  });
+
   test('idle time counts as a break taken without being called', () {
     final store = RaveStore()..step(Duration.zero, start);
     final now = work(store, start, 100, idle: Duration.zero);

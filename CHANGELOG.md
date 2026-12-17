@@ -23,6 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 1.3 Rave
 
++ Rave break pauses on activity rather than restarting [1.3.6 20261217 gjw]
 + Web Rave rests while its tab is hidden [1.3.5 20261210 gjw]
 + Hush the break chime while a timer counts down [1.3.4 20261207 gjw]
 + Rave icon in the GNOME top bar [1.3.3 20261206 gjw]

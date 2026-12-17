@@ -156,12 +156,12 @@ and calls three kinds of break:
 
 As a break comes due a soft chime sounds and a dialog shows over
 whichever page is open, counting the break down while the keyboard and
-mouse are left alone. Touch them and the count starts again. Postpone a
-break for a little more time at the computer, or skip it. A break taken
-of your own accord, by stepping away for its length, counts as taken
-without being called. Each break on the page shows the time left until
-it is due, and a micro-break or rest break can be taken early with
-**Take now**.
+mouse are left alone. Touch them and the count pauses, resuming once
+they are left alone again. Postpone a break for a little more time at
+the computer, or skip it. A break taken of your own accord, by stepping
+away for its length, counts as taken without being called. Each break
+on the page shows the time left until it is due, and a micro-break or
+rest break can be taken early with **Take now**.
 
 Under **Settings** choose how often each break comes and how long it
 lasts. A switch on the Rave page turns the reminders off. The times
