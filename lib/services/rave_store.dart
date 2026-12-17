@@ -38,8 +38,7 @@ import 'package:timepod/services/idle_time.dart';
 /// Counts the time spent at the computer and calls each break as it comes
 /// due, as Workrave does. A break counts as taken once the keyboard and
 /// mouse have been left alone for its length, whether it was called or
-/// not. Touching them during a called break pauses its count down, which
-/// resumes once they are left alone again. Where the desktop's idle time cannot be told, all the time the app
+/// not. Where the desktop's idle time cannot be told, all the time the app
 /// is open counts as time at the computer, and a called break counts down
 /// from when it was called.
 ///
@@ -78,11 +77,6 @@ class RaveStore extends ChangeNotifier {
   var _day = '';
   RaveBreak? _current;
   DateTime? _called;
-
-  // 20261217 gjw The rest banked so far in the break called, from the idle
-  // spells ended by touching the keyboard or mouse.
-
-  var _banked = Duration.zero;
   DateTime? _last;
   Duration? _idle;
   Timer? _ticker;
@@ -183,14 +177,6 @@ class RaveStore extends ChangeNotifier {
   void step(Duration? idle, DateTime now) {
     final since = _last == null ? Duration.zero : now.difference(_last!);
     _last = now;
-
-    // 20261217 gjw Idle time falling means the keyboard or mouse was touched.
-    // During a called break bank the idle spell that ended, so the count
-    // down pauses rather than starting again.
-
-    if (_current != null && idle != null && _idle != null && idle < _idle!) {
-      _banked += _idle!;
-    }
     _idle = idle;
 
     // 20261204 gjw A new day starts a new daily limit.
@@ -231,10 +217,6 @@ class RaveStore extends ChangeNotifier {
   void take(RaveBreak b, DateTime now) {
     _current = b;
     _called = now;
-
-    // 20261217 gjw Rest counts from the call, not from any idle before it.
-
-    _banked = -(_idle ?? Duration.zero);
     notifyListeners();
   }
 
@@ -297,18 +279,12 @@ class RaveStore extends ChangeNotifier {
 
   // 20261204 gjw The rest so far: the idle time where it can be told, else
   // the time since the break was called.
-  //
-  // 20261217 gjw During a called break the idle time adds to the rest
-  // banked, so touching the keyboard or mouse pauses the count down.
 
-  Duration _rested(DateTime now) {
-    if (_current == null) return _idle ?? Duration.zero;
-    if (_idle == null) {
-      return _called == null ? Duration.zero : now.difference(_called!);
-    }
-    final rested = _banked + _idle!;
-    return rested.isNegative ? Duration.zero : rested;
-  }
+  Duration _rested(DateTime now) =>
+      _idle ??
+      (_current == null || _called == null
+          ? Duration.zero
+          : now.difference(_called!));
 
   void _reset(RaveBreak b) {
     _used[b] = Duration.zero;
