@@ -23,6 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 1.3 Rave
 
++ Break dialog shows its count down above the exercise [1.3.8 20261221 gjw]
 + Rave break restarts its count down on any activity [1.3.7 20261218 gjw]
 + Rave break pauses on activity rather than restarting [1.3.6 20261217 gjw]
 + Web Rave rests while its tab is hidden [1.3.5 20261210 gjw]

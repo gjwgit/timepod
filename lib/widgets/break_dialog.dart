@@ -112,10 +112,9 @@ class _BreakDialogState extends State<BreakDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(rave.advice),
-          if (exercise != null) ...[
-            const SizedBox(height: 16),
-            ExerciseView(exercise: exercise),
-          ],
+
+          // 20261221 gjw The countdown comes before the exercise, which can
+          // push anything below it out of view in a small window.
           if (timed) ...[
             const SizedBox(height: 24),
             Text(
@@ -128,6 +127,10 @@ class _BreakDialogState extends State<BreakDialog> {
             ),
             const SizedBox(height: 8),
             const Text('Leave the keyboard and mouse alone until it ends.'),
+          ],
+          if (exercise != null) ...[
+            const SizedBox(height: 16),
+            ExerciseView(exercise: exercise),
           ],
         ],
       ),
