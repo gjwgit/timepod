@@ -79,4 +79,47 @@ void main() {
     expect(find.byType(BreakDialog), findsNothing);
     expect(raveStore.current, isNull);
   });
+
+  for (final (name, size, wide) in [
+    ('landscape', const Size(1600, 1000), true),
+    ('portrait', const Size(800, 1600), false),
+  ]) {
+    testWidgets(
+      '$name, the dialog lays the countdown and exercise out to fit',
+      (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => const BreakDialog(rave: RaveBreak.rest),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        );
+
+        raveStore.take(RaveBreak.rest, DateTime.now());
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+
+        final clock = tester.getTopLeft(find.text('10:00')).dy;
+        final advice = tester.getTopLeft(find.text(RaveBreak.rest.advice)).dy;
+        expect(clock < advice, wide);
+        expect(
+          tester.widget<ExerciseView>(find.byType(ExerciseView)).sideBySide,
+          wide,
+        );
+
+        raveStore.skip();
+        await tester.pumpAndSettle();
+      },
+    );
+  }
 }

@@ -29,26 +29,63 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:timepod/models/exercise.dart';
 
-/// The picture of [exercise] above its name and steps.
+/// The picture of [exercise] above its name and steps, or beside them when
+/// [sideBySide].
 
 class ExerciseView extends StatelessWidget {
-  const ExerciseView({super.key, required this.exercise});
+  const ExerciseView({
+    super.key,
+    required this.exercise,
+    this.sideBySide = false,
+  });
 
   /// The exercise shown.
 
   final Exercise exercise;
 
+  /// Whether the name and steps sit to the right of the picture, so a wide
+  /// but short window fits it all.
+
+  final bool sideBySide;
+
   @override
   Widget build(BuildContext context) {
+    final picture = Image.asset(
+      exercise.asset,
+      width: 240,
+      semanticLabel: exercise.title,
+    );
+    final align = sideBySide ? TextAlign.start : TextAlign.center;
+    final words = [
+      Text(
+        exercise.title,
+        textAlign: align,
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      const SizedBox(height: 4),
+      Text(exercise.steps, textAlign: align),
+    ];
+
+    if (sideBySide) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          picture,
+          const SizedBox(width: 16),
+          Flexible(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: words,
+            ),
+          ),
+        ],
+      );
+    }
+
     return Column(
       mainAxisSize: MainAxisSize.min,
-      children: [
-        Image.asset(exercise.asset, width: 240, semanticLabel: exercise.title),
-        const SizedBox(height: 12),
-        Text(exercise.title, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 4),
-        Text(exercise.steps, textAlign: TextAlign.center),
-      ],
+      children: [picture, const SizedBox(height: 12), ...words],
     );
   }
 }

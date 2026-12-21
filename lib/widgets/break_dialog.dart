@@ -102,12 +102,24 @@ class _BreakDialogState extends State<BreakDialog> {
 
     final exercise = _exercise;
 
+    // 20261221 gjw On a landscape screen height is short, so the countdown
+    // goes to the far right of the title and the exercise's picture beside
+    // its steps, making the whole break more likely to fit unscrolled.
+
+    final wide = MediaQuery.orientationOf(context) == Orientation.landscape;
+    final text = Theme.of(context).textTheme;
+
     // 20261206 gjw Scrollable, as the exercise's picture and steps can make
     // the dialog taller than a small window.
 
     return AlertDialog(
       scrollable: true,
-      title: Text(rave.title),
+      title: Row(
+        children: [
+          Expanded(child: Text(rave.title)),
+          if (timed && wide) Text(formatTimer(left), style: text.displaySmall),
+        ],
+      ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -116,11 +128,10 @@ class _BreakDialogState extends State<BreakDialog> {
           // 20261221 gjw The countdown comes before the exercise, which can
           // push anything below it out of view in a small window.
           if (timed) ...[
-            const SizedBox(height: 24),
-            Text(
-              formatTimer(left),
-              style: Theme.of(context).textTheme.displayMedium,
-            ),
+            if (!wide) ...[
+              const SizedBox(height: 24),
+              Text(formatTimer(left), style: text.displayMedium),
+            ],
             const SizedBox(height: 8),
             LinearProgressIndicator(
               value: 1 - left.inMilliseconds / length.inMilliseconds,
@@ -130,7 +141,7 @@ class _BreakDialogState extends State<BreakDialog> {
           ],
           if (exercise != null) ...[
             const SizedBox(height: 16),
-            ExerciseView(exercise: exercise),
+            ExerciseView(exercise: exercise, sideBySide: wide),
           ],
         ],
       ),
