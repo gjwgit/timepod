@@ -33,7 +33,11 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:timepod/models/rave_break.dart';
-import 'package:timepod/services/idle_time.dart';
+// 20261204 gjw The web has no processes to run, so it gets its own, which
+// can tell only whether its tab is hidden.
+
+import 'package:timepod/services/idle_time_io.dart'
+    if (dart.library.js_interop) 'package:timepod/services/idle_time_web.dart';
 
 /// Counts the time spent at the computer and calls each break as it comes
 /// due, as Workrave does. A break counts as taken once the keyboard and

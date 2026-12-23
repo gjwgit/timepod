@@ -35,9 +35,6 @@ import 'package:web/web.dart' as web;
 
 DateTime? _hiddenSince;
 
-// 20261206 gjw Reached through idle_time.dart's conditional export, which
-// the unused-code check does not follow (it only sees the native branch).
-// ignore: unused-code
 /// The time the page has been hidden, or null while it is in view, when
 /// the keyboard and mouse cannot be told.
 
