@@ -32,20 +32,20 @@ import 'package:solidui/solidui.dart' show getKeyFromUserIfRequired;
 import 'package:timepod/services/pod_exercises.dart';
 import 'package:timepod/services/pod_timers.dart';
 import 'package:timepod/services/pod_world_clocks.dart';
-import 'package:timepod/widgets/local_only_dialog.dart';
 
 // 20261125 gjw Session-wide, since solidui rebuilds the home page on login,
-// on logout, and when the security key prompt is cancelled. The startup
-// note is for the first build only, not for a deliberate logout later.
-// The key is asked for once a login: the prompt's Cancel rebuilds the home
-// page, which would otherwise ask again, for ever.
+// on logout, and when the security key prompt is cancelled. The key is
+// asked for once a login: the prompt's Cancel rebuilds the home page, which
+// would otherwise ask again, for ever.
 
-bool _startup = true;
 bool _keyAsked = false;
 
 /// Sync the timers, world clocks and exercises with the Pod if [webId] has a live session and the
-/// security key is to hand. Otherwise keep them on this device, saying so
-/// at startup if this device has used a Pod before.
+/// security key is to hand. Otherwise keep them on this device.
+///
+/// 20261223 gjw No note at startup any more that a Pod used before is not
+/// connected. Startup now stops at the login page instead (see main.dart),
+/// so anyone here without a connection has just closed it, and knows.
 /// [child] is the page the security key prompt returns to.
 
 Future<void> connectPod(
@@ -53,9 +53,6 @@ Future<void> connectPod(
   Widget child,
   String? webId,
 ) async {
-  final startup = _startup;
-  _startup = false;
-
   // 20261125 gjw A stored WebID is not a session: its access token may have
   // expired, as radiopod found, so check for a live login too.
 
@@ -66,9 +63,6 @@ Future<void> connectPod(
     podWorldClocks.stop();
     podExercises.stop();
     _keyAsked = false;
-    if (startup && await PodTimers.wasConnected() && context.mounted) {
-      await showLocalOnlyDialog(context);
-    }
     return;
   }
 

@@ -37,6 +37,7 @@ import 'package:timepod/constants/app.dart';
 import 'package:timepod/services/break_chime.dart';
 import 'package:timepod/services/clock_prefs.dart';
 import 'package:timepod/services/exercise_store.dart';
+import 'package:timepod/services/pod_timers.dart';
 import 'package:timepod/services/rave_store.dart';
 import 'package:timepod/services/rave_tray.dart';
 import 'package:timepod/services/timer_store.dart';
@@ -96,5 +97,16 @@ void main() async {
     await raveTray.start();
   }
 
-  runApp(const App());
+  // 20261223 gjw Skip the login page only on a device that has never synced
+  // with a Pod. Once it has, a session that cannot be restored stops at the
+  // login page, whose close button goes into the app without the Pod.
+
+  var usedPod = false;
+  try {
+    usedPod = await PodTimers.wasConnected();
+  } on Object catch (e) {
+    debugPrint('[main] could not read whether a Pod was used: $e');
+  }
+
+  runApp(App(skipLogin: !usedPod));
 }

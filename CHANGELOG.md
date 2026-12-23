@@ -23,6 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 1.3 Rave
 
++ Start into app if no Pod, else Login page if timed out [1.3.10 20261223 gjw]
 + Landscape break: timer in title, exercise side by side [1.3.9 20261221 gjw]
 + Break dialog shows its count down above the exercise [1.3.8 20261221 gjw]
 + Rave break restarts its count down on any activity [1.3.7 20261218 gjw]

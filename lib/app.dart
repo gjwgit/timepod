@@ -33,12 +33,19 @@ import 'package:solidui/solidui.dart';
 import 'package:timepod/constants/app.dart';
 import 'package:timepod/home.dart';
 
-/// The app. It starts straight on the clock, as though CONTINUE had been
-/// tapped, since a clock needs no login. Logging in to a Pod is there from
-/// the app bar for anyone who wants it.
+/// The app. It starts straight on the clock, since a clock needs no login.
+/// Logging in to a Pod is there from the app bar for anyone who wants it.
+/// Once a Pod has been used, a session that cannot be restored stops at the
+/// login page instead, whose close button goes on to the clock.
 
 class App extends StatelessWidget {
-  const App({super.key});
+  const App({super.key, this.skipLogin = true});
+
+  /// Whether to go straight into the app at start-up, rather than show the
+  /// login page. A saved session that can be restored goes straight in
+  /// either way.
+
+  final bool skipLogin;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +60,7 @@ class App extends StatelessWidget {
       home: SolidLogin(
         title: appTitle.replaceAll(' - ', '\n'),
         appDirectory: appDirectory,
-        skipLogin: true,
+        skipLogin: skipLogin,
         image: const AssetImage('assets/images/app_image.jpg'),
         logo: const AssetImage('assets/images/app_icon.png'),
         link: 'https://github.com/gjwgit/timepod/blob/dev/README.md',
